@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="bn" class="scroll-smooth">
 <head>
@@ -36,7 +37,7 @@
         }
     </script>
     <style>
-        /* ব্লিঙ্কিং লাইট (জ্বলা-নিভা বাতি) অ্যানিমেশন - আরও উজ্জ্বল ও চোখে পড়ার মতো */
+        /* ব্লিঙ্কিং লাইট (জ্বলা-নিভা বাতি) অ্যানিমেশন */
         @keyframes pulse-glow {
             0%, 100% {
                 opacity: 1;
@@ -78,9 +79,9 @@
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-brand-100 shadow-sm">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
             <a href="#" class="flex items-center gap-3.5 group">
-                <!-- আপনার সংগঠনের লোগো (আরেকটু বড় এবং প্রফেশনাল লুকে) -->
+                <!-- আপনার সংগঠনের লোগো -->
                 <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white border-2 border-brand-200 p-1.5 flex items-center justify-center shadow-md group-hover:border-brand-500 transition overflow-hidden shrink-0">
-                    <img src="logo.png" alt="Helping Hand Org. Logo" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23ffffff%22/><polygon points=%2232,26 16,42 32,58%22 fill=%22%23182222%22/><polygon points=%2238,22 52,8 52,38 38,38%22 fill=%22%23182222%22/><polygon points=%2238,46 52,46 52,64 38,78%22 fill=%22%23182222%22/><polygon points=%2258,26 74,42 58,58%22 fill=%22%23182222%22/><text x=%2250%22 y=%2290%22 font-family=%22serif%22 font-size=%229%22 font-weight=%22bold%22 text-anchor=%22middle%22 fill=%22%23000000%22>HELPING HAND ORG.</text></svg>';" class="w-full h-full object-contain">
+                    <img src="1000101642.png" alt="Helping Hand Org. Logo" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23ffffff%22/><polygon points=%2232,26 16,42 32,58%22 fill=%22%23182222%22/><polygon points=%2238,22 52,8 52,38 38,38%22 fill=%22%23182222%22/><polygon points=%2238,46 52,46 52,64 38,78%22 fill=%22%23182222%22/><polygon points=%2258,26 74,42 58,58%22 fill=%22%23182222%22/><text x=%2250%22 y=%2290%22 font-family=%22serif%22 font-size=%229%22 font-weight=%22bold%22 text-anchor=%22middle%22 fill=%22%23000000%22>HELPING HAND ORG.</text></svg>';" class="w-full h-full object-contain">
                 </div>
                 <div>
                     <span class="font-bold text-xl sm:text-2xl text-brand-900 block leading-tight tracking-wide" style="font-family: 'Inter', sans-serif;">Helping Hand Org.</span>
@@ -95,8 +96,6 @@
                 <a href="#faq" class="hover:text-brand-600 transition">জিজ্ঞাসা (FAQ)</a>
                 <a href="#contact" class="hover:text-brand-600 transition">যোগাযোগ</a>
             </nav>
-
-            <!-- ডানপাশের অনুদান পাঠান বাটন সরিয়ে নেভিগেশন পরিচ্ছন্ন রাখা হয়েছে -->
         </div>
     </header>
 
@@ -105,7 +104,7 @@
         <div class="max-w-6xl mx-auto px-4 sm:px-6">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                 
-                <!-- বাম পাশের লেখা (মোবাইলে নিচে এবং ডেস্কটপে বামে, স্লাইডার সবার উপরে রাখার জন্য order-2 lg:order-1) -->
+                <!-- বাম পাশের লেখা -->
                 <div class="lg:col-span-7 text-center lg:text-left space-y-5 order-2 lg:order-1">
                     <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-100 text-brand-800 text-xs sm:text-sm font-semibold">
                         <span class="w-2 h-2 rounded-full bg-brand-600"></span>
@@ -127,15 +126,15 @@
                     </div>
                 </div>
 
-                <!-- ডান পাশের 1:1 স্লাইডিং স্লাইডার (মোবাইলে সবার উপরে থাকবে order-1 lg:order-2) -->
+                <!-- ডান পাশের 1:1 স্লাইডিং স্লাইডার -->
                 <div class="lg:col-span-5 flex justify-center order-1 lg:order-2">
                     <div class="relative w-full max-w-[380px] sm:max-w-[420px] aspect-square rounded-2xl overflow-hidden shadow-2xl border-4 border-white bg-brand-900 group">
                         
                         <!-- স্লাইডার ট্র্যাক -->
                         <div id="slider-track" class="flex w-full h-full transition-transform duration-700 ease-out">
-                            <!-- স্লাইড ১: শীতবস্ত্র বিতরণ (slide1.jpg) -->
+                            <!-- স্লাইড ১: শীতবস্ত্র বিতরণ -->
                             <div class="w-full h-full flex-shrink-0 relative">
-                                <img src="slide1.jpg" alt="শীতবস্ত্র বিতরণ কার্যক্রম" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=800&q=80';" class="w-full h-full object-cover">
+                                <img src="1000096622.jpg" alt="শীতবস্ত্র বিতরণ কার্যক্রম" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=800&q=80';" class="w-full h-full object-cover">
                                 <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent flex flex-col justify-end p-6 text-white">
                                     <span class="text-xs font-semibold uppercase tracking-wider text-brand-300">কার্যক্রম ০১ • শীতবস্ত্র বিতরণ</span>
                                     <h3 class="text-xl font-bold mt-1">শীতার্তদের মাঝে উষ্ণতা বিতরণ</h3>
@@ -143,9 +142,9 @@
                                 </div>
                             </div>
                             
-                            <!-- স্লাইড ২: শিক্ষা ও নতুন বই বিতরণ (slide2.jpg) -->
+                            <!-- স্লাইড ২: শিক্ষা ও নতুন বই বিতরণ -->
                             <div class="w-full h-full flex-shrink-0 relative">
-                                <img src="slide2.jpg" alt="শিক্ষা ও বই বিতরণ" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80';" class="w-full h-full object-cover">
+                                <img src="1000096623.jpg" alt="শিক্ষা ও বই বিতরণ" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80';" class="w-full h-full object-cover">
                                 <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent flex flex-col justify-end p-6 text-white">
                                     <span class="text-xs font-semibold uppercase tracking-wider text-brand-300">কার্যক্রম ০২ • শিক্ষা সহায়তা</span>
                                     <h3 class="text-xl font-bold mt-1">সুবিধাবঞ্চিত শিশুদের শিক্ষা সহায়তা</h3>
@@ -153,9 +152,9 @@
                                 </div>
                             </div>
 
-                            <!-- স্লাইড ৩: বন্যার্ত ও দুর্গতদের ত্রাণ সহায়তা (slide3.jpg) -->
+                            <!-- স্লাইড ৩: বন্যার্ত ও দুর্গতদের ত্রাণ সহায়তা -->
                             <div class="w-full h-full flex-shrink-0 relative">
-                                <img src="slide3.jpg" alt="বন্যার্তদের ত্রাণ সহায়তা" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=800&q=80';" class="w-full h-full object-cover">
+                                <img src="1000096624.jpg" alt="বন্যার্তদের ত্রাণ সহায়তা" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=800&q=80';" class="w-full h-full object-cover">
                                 <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent flex flex-col justify-end p-6 text-white">
                                     <span class="text-xs font-semibold uppercase tracking-wider text-brand-300">কার্যক্রম ০৩ • ত্রাণ বিতরণ</span>
                                     <h3 class="text-xl font-bold mt-1">বন্যাকবলিত দুর্গতদের মাঝে খাদ্য বিতরণ</h3>
@@ -163,9 +162,9 @@
                                 </div>
                             </div>
 
-                            <!-- স্লাইড ৪: ফ্রি মেডিকেল ক্যাম্প ও চিকিৎসা সহায়তা (slide4.jpg) -->
+                            <!-- স্লাইড ৪: ফ্রি মেডিকেল ক্যাম্প ও চিকিৎসা সহায়তা -->
                             <div class="w-full h-full flex-shrink-0 relative">
-                                <img src="slide4.jpg" alt="ফ্রি চিকিৎসা ক্যাম্প" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=800&q=80';" class="w-full h-full object-cover">
+                                <img src="1000096625.jpg" alt="ফ্রি চিকিৎসা ক্যাম্প" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=800&q=80';" class="w-full h-full object-cover">
                                 <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent flex flex-col justify-end p-6 text-white">
                                     <span class="text-xs font-semibold uppercase tracking-wider text-brand-300">কার্যক্রম ০৪ • চিকিৎসা সহায়তা</span>
                                     <h3 class="text-xl font-bold mt-1">অসহায় রোগীদের ফ্রি চিকিৎসা ক্যাম্প</h3>
@@ -174,7 +173,7 @@
                             </div>
                         </div>
 
-                        <!-- স্লাইডার নেভিগেশন বাটন (বাম ও ডান) -->
+                        <!-- স্লাইডার নেভিগেশন বাটন -->
                         <button onclick="prevSlide()" aria-label="পূর্ববর্তী ছবি" class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/80 hover:bg-white text-brand-900 flex items-center justify-center shadow-md opacity-80 group-hover:opacity-100 transition">
                             <i class="fa-solid fa-chevron-left text-sm"></i>
                         </button>
@@ -196,14 +195,12 @@
         </div>
     </section>
 
-    <!-- ২. ফান্ড অডিট রিপোর্ট (একটি একক কার্ডের ভেতরে ৩টি হিসাবের সংখ্যা ও লাইভ বাতি) -->
+    <!-- ২. ফান্ড অডিট রিপোর্ট -->
     <section id="fund-status" class="py-8 sm:py-12">
         <div class="max-w-5xl mx-auto px-4 sm:px-6">
             
-            <!-- একটি মাত্র অডিট কার্ড যার ভেতরে ৩টি অপশন একসাথে রাখা হয়েছে -->
             <div class="relative bg-white rounded-3xl shadow-xl border-2 border-brand-200 overflow-hidden">
                 
-                <!-- কার্ডের উপরের অডিট হেডার এবং কোনায় জ্বলা-নিভা বাতি -->
                 <div class="bg-brand-900 text-white px-6 py-4 sm:px-8 sm:py-5 flex flex-wrap items-center justify-between gap-3">
                     <div class="flex items-center gap-3">
                         <div class="w-10 h-10 rounded-xl bg-brand-700 flex items-center justify-center text-brand-200 text-lg">
@@ -214,7 +211,6 @@
                             <p class="text-xs text-brand-200">সংগৃহীত ও ব্যয়কৃত তহবিলের সর্বশেষ নিরীক্ষিত (Audit) তথ্য</p>
                         </div>
                     </div>
-                    <!-- কোনায় জ্বলা-নিভা বাতি (আরও প্রফেশনাল, উজ্জ্বল এবং চোখে পড়ার মতো লাইভ অডিট ব্যাজ) -->
                     <div class="flex items-center gap-2.5 bg-slate-950/80 px-4 py-2 rounded-full border border-emerald-400/80 shadow-[0_0_25px_rgba(52,211,153,0.45)] backdrop-blur-md" title="রিয়েল-টাইম অডিট ও খরচের হিসাব">
                         <span class="relative flex h-4 w-4 items-center justify-center">
                             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-90"></span>
@@ -224,41 +220,37 @@
                     </div>
                 </div>
 
-                <!-- একটি কার্ডের ভেতরে ৩টি হিসাবের সংখ্যা পাশাপাশি (মোবাইল ও ডেস্কটপ সব স্ক্রিনে একসাথে দেখাবে) -->
                 <div class="grid grid-cols-3 divide-x divide-slate-200">
                     
-                    <!-- অংশ ১: মোট ফান্ড -->
                     <div class="p-3 sm:p-8 text-center hover:bg-brand-50/40 transition flex flex-col justify-center">
                         <div class="w-9 h-9 sm:w-12 sm:h-12 mx-auto rounded-xl sm:rounded-2xl bg-brand-100 text-brand-700 flex items-center justify-center text-base sm:text-xl mb-2 sm:mb-3">
                             <i class="fa-solid fa-sack-dollar"></i>
                         </div>
                         <span class="text-xs sm:text-sm font-semibold text-slate-500 block">মোট ফান্ড</span>
                         <div class="mt-1 flex items-baseline justify-center">
-                            <span id="val-total" class="text-base sm:text-3xl md:text-4xl font-bold text-brand-800">৳ ১,৫০,০০০</span>
+                            <span id="display-total-fund" class="text-base sm:text-3xl md:text-4xl font-bold text-brand-800">৳ ১,৫০,০০০</span>
                         </div>
                         <span class="hidden sm:inline-block mx-auto mt-2 text-xs font-medium text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-md">সর্বমোট জমা</span>
                     </div>
 
-                    <!-- অংশ ২: অবশিষ্ট ফান্ড -->
                     <div class="p-3 sm:p-8 text-center bg-brand-50/30 hover:bg-brand-50/60 transition flex flex-col justify-center">
                         <div class="w-9 h-9 sm:w-12 sm:h-12 mx-auto rounded-xl sm:rounded-2xl bg-brand-600 text-white flex items-center justify-center text-base sm:text-xl mb-2 sm:mb-3 shadow-md shadow-brand-600/20">
                             <i class="fa-solid fa-vault"></i>
                         </div>
                         <span class="text-xs sm:text-sm font-semibold text-slate-600 block">অবশিষ্ট ফান্ড</span>
                         <div class="mt-1 flex items-baseline justify-center">
-                            <span id="val-remaining" class="text-base sm:text-3xl md:text-4xl font-bold text-brand-700">৳ ৬৫,০০০</span>
+                            <span id="display-remaining-fund" class="text-base sm:text-3xl md:text-4xl font-bold text-brand-700">৳ ৬৫,০০০</span>
                         </div>
                         <span class="hidden sm:inline-block mx-auto mt-2 text-xs font-medium text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-md">বর্তমান জমা</span>
                     </div>
 
-                    <!-- অংশ ৩: খরচের ফান্ড -->
                     <div class="p-3 sm:p-8 text-center hover:bg-amber-50/30 transition flex flex-col justify-center">
                         <div class="w-9 h-9 sm:w-12 sm:h-12 mx-auto rounded-xl sm:rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-base sm:text-xl mb-2 sm:mb-3">
                             <i class="fa-solid fa-hand-holding-medical"></i>
                         </div>
                         <span class="text-xs sm:text-sm font-semibold text-slate-500 block">খরচের ফান্ড</span>
                         <div class="mt-1 flex items-baseline justify-center">
-                            <span id="val-spent" class="text-base sm:text-3xl md:text-4xl font-bold text-slate-800">৳ ৮৫,০০০</span>
+                            <span id="display-spent-fund" class="text-base sm:text-3xl md:text-4xl font-bold text-slate-800">৳ ৮৫,০০০</span>
                         </div>
                         <span class="hidden sm:inline-block mx-auto mt-2 text-xs font-medium text-amber-800 bg-amber-50 px-2.5 py-0.5 rounded-md">মানবিক ব্যয়</span>
                     </div>
@@ -268,4 +260,15 @@
 
             <!-- নিচে আলাদাভাবে আমাদের সদস্য সংখ্যা ও সদস্য যুক্ত হওয়ার বাটন -->
             <div class="mt-6 bg-white rounded-2xl p-5 sm:p-6 shadow-md border border-brand-200 flex flex-col md:flex-row items-center justify-between gap-4">
-                <div class="flex items-cent
+                <div class="flex items-center gap-4">
+                    <div class="w-14 h-14 rounded-2xl bg-brand-600 text-white flex items-center justify-center text-2xl shrink-0 shadow-md">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-lg sm:text-xl font-bold text-slate-900">আমাদের সক্রিয় সদস্য ও স্বেচ্ছাসেবক সংখ্যা</h4>
+                        <p class="text-sm text-slate-600">যাঁদের অক্লান্ত পরিশ্রমে সাহায্য পৌঁছে যাচ্ছে মানুষের দোরগোড়ায়</p>
+                    </div>
+                </div>
+                <div class="flex flex-col sm:flex-row items-center gap-3 w-full md:w-auto">
+                    <div class="bg-brand-50 px-6 py-2.5 rounded-xl border border-brand-200 text-center shrink-0 w-full sm:w-auto">
+                        <span id="display-total-members" class="text-2xl sm
