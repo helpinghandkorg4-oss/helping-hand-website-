@@ -7,7 +7,7 @@
 const FUND_DATA = {
     totalFund: "৳ ১,৫০০",     // মোট ফান্ড
     remainingFund: "৳ ১,০০০", // অবশিষ্ট ফান্ড
-    spentFund: "৳ ৫০০",     // খরচের ফান্ড
+    spentFund: "৳ ৮৫০০",     // খরচের ফান্ড
     totalMembers: "১৫+"         // সদস্য সংখ্যা
 };
 ```
