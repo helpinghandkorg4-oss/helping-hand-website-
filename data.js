@@ -7,19 +7,19 @@
 const siteAuditData = {
     // ১. ফান্ড অডিট তথ্য (টাকার অঙ্ক ও লেবেল)
     fundAudit: {
-        totalFund: "৳ ১,৫০,০০০",        // মোট ফান্ডের পরিমাণ
+        totalFund: "৳ ১,৫০০",        // মোট ফান্ডের পরিমাণ
         totalFundLabel: "সর্বমোট জমা",
 
-        remainingFund: "৳ ৬৫,০০০",      // অবশিষ্ট ফান্ডের পরিমাণ
+        remainingFund: "৳ ১,০০০",      // অবশিষ্ট ফান্ডের পরিমাণ
         remainingFundLabel: "বর্তমান জমা",
 
-        expenseFund: "৳ ৮৫,০০০",        // খরচের ফান্ডের পরিমাণ
+        expenseFund: "৳ ৫০০",        // খরচের ফান্ডের পরিমাণ
         expenseFundLabel: "মানবিক ব্যয়"
     },
 
     // ২. সদস্য সংখ্যা অডিট তথ্য
     membersAudit: {
-        countText: "৪৫+",              // সদস্য সংখ্যা (যেমন: "৪৫+" বা "৫০ জন")
+        countText: "১৫+",              // সদস্য সংখ্যা (যেমন: "৪৫+" বা "৫০ জন")
         subLabel: "জন নিবেদিত সদস্য"
     }
 };
