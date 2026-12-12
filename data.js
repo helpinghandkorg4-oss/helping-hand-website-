@@ -6,13 +6,13 @@
 const siteAuditData = {
     // ১. ফান্ড অডিট তথ্য (টাকার অঙ্ক ও লেবেল)
     fundAudit: {
-        totalFund: "৳ ১,৫০০",        // মোট ফান্ডের পরিমাণ
+        totalFund: "৳ ১,২০০",        // মোট ফান্ডের পরিমাণ
         totalFundLabel: "সর্বমোট জমা",
 
-        remainingFund: "৳ ১,০০০",      // অবশিষ্ট ফান্ডের পরিমাণ
+        remainingFund: "৳ ১,০৭০",      // অবশিষ্ট ফান্ডের পরিমাণ
         remainingFundLabel: "বর্তমান জমা",
 
-        expenseFund: "৳ ৫০০",        // খরচের ফান্ডের পরিমাণ
+        expenseFund: "৳ ১৩০",        // খরচের ফান্ডের পরিমাণ
         expenseFundLabel: "মানবিক ব্যয়"
     },
 
