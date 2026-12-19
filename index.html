@@ -378,6 +378,418 @@
         </div>
     </div>
 
+<!-- ==========================================
+     HELPING HAND ORG. - RESPONSIBLE MEMBERS
+     নতুন দায়িত্বশীলদের সেকশন
+     ========================================== -->
+
+<style>
+.hh-resp-section {
+    padding: 45px 16px 55px;
+    background: #f5f6f7;
+    color: #172536;
+    font-family: 'Hind Siliguri', sans-serif;
+}
+.hh-resp-container {
+    max-width: 1040px;
+    margin: auto;
+}
+.hh-resp-heading {
+    text-align: center;
+    margin-bottom: 32px;
+}
+.hh-resp-heading .eyebrow {
+    color: #176e67;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+.hh-resp-heading h2 {
+    font-size: 28px;
+    font-weight: 700;
+    margin: 7px 0;
+}
+.hh-resp-heading p {
+    color: #697889;
+    font-size: 14px;
+}
+.hh-resp-subheading {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 30px 0 16px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+.hh-resp-subheading i {
+    color: #176e67;
+}
+.hh-leader-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px;
+}
+.hh-leader-card {
+    background: #fff;
+    border: 1px solid #e3e8ec;
+    border-radius: 17px;
+    padding: 23px 19px;
+    text-align: center;
+    box-shadow: 0 7px 24px rgba(23,42,60,.045);
+    transition: .25s ease;
+    position: relative;
+    overflow: hidden;
+}
+.hh-leader-card:hover,
+.hh-resp-role-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 13px 30px rgba(23,42,60,.10);
+}
+.hh-leader-card:before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg,#176e67,#b69a6b);
+}
+.hh-leader-icon {
+    width: 68px;
+    height: 68px;
+    margin: 0 auto 15px;
+    border-radius: 20px;
+    display: grid;
+    place-items: center;
+    background: #eaf2f0;
+    color: #176e67;
+    font-size: 27px;
+}
+.hh-leader-number {
+    display: inline-block;
+    color: #176e67;
+    background: #eaf2f0;
+    padding: 4px 10px;
+    border-radius: 30px;
+    font-size: 10px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+.hh-leader-name {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+.hh-leader-role-bn {
+    color: #a1844e;
+    font-size: 15px;
+    font-weight: 700;
+}
+.hh-leader-role-en {
+    color: #697889;
+    font-size: 11px;
+    margin-top: 3px;
+}
+.hh-resp-divider {
+    height: 1px;
+    background: #e3e8ec;
+    margin: 17px 0;
+}
+.hh-resp-task-title {
+    text-align: left;
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+.hh-resp-tasks {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    text-align: left;
+}
+.hh-resp-tasks li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    color: #526174;
+    font-size: 12px;
+    line-height: 1.7;
+    margin-bottom: 7px;
+}
+.hh-resp-tasks li i {
+    color: #10a37f;
+    font-size: 11px;
+    margin-top: 5px;
+}
+.hh-resp-role-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+.hh-resp-role-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    background: #fff;
+    border: 1px solid #e3e8ec;
+    border-radius: 15px;
+    padding: 18px;
+    box-shadow: 0 7px 24px rgba(23,42,60,.04);
+    transition: .25s ease;
+}
+.hh-resp-role-icon {
+    width: 49px;
+    height: 49px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 13px;
+    background: #eaf2f0;
+    color: #176e67;
+    font-size: 20px;
+}
+.hh-resp-role-icon.members {
+    gap: 2px;
+    font-size: 13px;
+}
+.hh-resp-role-content {
+    flex: 1;
+    min-width: 0;
+}
+.hh-resp-role-title {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+.hh-resp-role-en {
+    color: #697889;
+    font-size: 11px;
+    margin-bottom: 9px;
+}
+.hh-resp-person {
+    font-size: 13px;
+    font-weight: 600;
+    color: #176e67;
+    line-height: 1.8;
+}
+.hh-resp-count {
+    display: inline-block;
+    background: #eaf2f0;
+    color: #176e67;
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 20px;
+    margin-top: 5px;
+}
+.hh-resp-role-task {
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.7;
+    margin-top: 9px;
+}
+.hh-resp-note {
+    margin-top: 25px;
+    padding: 15px 17px;
+    border-radius: 12px;
+    background: #eaf2f0;
+    border: 1px solid #d5e7e2;
+    color: #176e67;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+}
+@media(max-width: 767px) {
+    .hh-leader-grid {
+        grid-template-columns: 1fr;
+        max-width: 480px;
+        margin: auto;
+    }
+    .hh-resp-role-grid {
+        grid-template-columns: 1fr;
+    }
+    .hh-resp-heading h2 {
+        font-size: 24px;
+    }
+    .hh-leader-card {
+        padding: 22px 18px;
+    }
+}
+</style>
+
+<section class="hh-resp-section" data-page="fund-status" id="responsible-members">
+<div class="hh-resp-container">
+
+    <div class="hh-resp-heading">
+        <span class="eyebrow">OUR RESPONSIBLE TEAM</span>
+        <h2>আমাদের দায়িত্বশীলবৃন্দ</h2>
+        <p>সংগঠনের নেতৃত্ব, পরিচালনা ও বিভিন্ন বিভাগের দায়িত্বে নিয়োজিত ব্যক্তিবৃন্দ</p>
+    </div>
+
+    <!-- মূল নেতৃত্ব -->
+    <h3 class="hh-resp-subheading">
+        <i class="fa-solid fa-crown"></i>
+        মূল নেতৃত্ব
+    </h3>
+
+    <div class="hh-leader-grid">
+
+        <!-- নেতৃত্ব ১ -->
+        <article class="hh-leader-card">
+            <span class="hh-leader-number">LEADERSHIP 01</span>
+            <div class="hh-leader-icon">
+                <i class="fa-solid fa-crown"></i>
+            </div>
+            <h3 class="hh-leader-name">লাবীব মুশাহিদ</h3>
+            <div class="hh-leader-role-bn">প্রতিষ্ঠাতা ও প্রধান সমন্বয়ক</div>
+            <div class="hh-leader-role-en">Founder & Chief Coordinator</div>
+
+            <div class="hh-resp-divider"></div>
+            <h4 class="hh-resp-task-title">দায়িত্ব ও কার্যক্রম</h4>
+            <ul class="hh-resp-tasks">
+                <li><i class="fa-solid fa-circle-check"></i>সংগঠনের সার্বিক কার্যক্রম পরিচালনা</li>
+                <li><i class="fa-solid fa-circle-check"></i>বিভিন্ন বিভাগের কাজ তদারকি</li>
+                <li><i class="fa-solid fa-circle-check"></i>নতুন পরিকল্পনা তৈরি ও বাস্তবায়ন</li>
+                <li><i class="fa-solid fa-circle-check"></i>মূল নেতৃত্ব দলের সঙ্গে সমন্বয়</li>
+                <li><i class="fa-solid fa-circle-check"></i>সংগঠনের উন্নয়ন ও ভবিষ্যৎ পরিকল্পনা</li>
+            </ul>
+        </article>
+
+        <!-- নেতৃত্ব ২ -->
+        <article class="hh-leader-card">
+            <span class="hh-leader-number">LEADERSHIP 02</span>
+            <div class="hh-leader-icon">
+                <i class="fa-solid fa-lightbulb"></i>
+            </div>
+            <h3 class="hh-leader-name">মেহরাব হোসাইন</h3>
+            <div class="hh-leader-role-bn">প্রধান উপদেষ্টা ও কৌশলগত পরিচালক</div>
+            <div class="hh-leader-role-en">Chief Advisor & Strategic Director</div>
+
+            <div class="hh-resp-divider"></div>
+            <h4 class="hh-resp-task-title">দায়িত্ব ও কার্যক্রম</h4>
+            <ul class="hh-resp-tasks">
+                <li><i class="fa-solid fa-circle-check"></i>সংগঠনের গুরুত্বপূর্ণ বিষয়ে পরামর্শ প্রদান</li>
+                <li><i class="fa-solid fa-circle-check"></i>ভবিষ্যৎ পরিকল্পনা ও নীতিনির্ধারণে সহযোগিতা</li>
+                <li><i class="fa-solid fa-circle-check"></i>জটিল পরিস্থিতিতে দিকনির্দেশনা</li>
+                <li><i class="fa-solid fa-circle-check"></i>মূল নেতৃত্ব দলকে পরামর্শ প্রদান</li>
+            </ul>
+        </article>
+
+        <!-- নেতৃত্ব ৩ -->
+        <article class="hh-leader-card">
+            <span class="hh-leader-number">LEADERSHIP 03</span>
+            <div class="hh-leader-icon">
+                <i class="fa-solid fa-clipboard-list"></i>
+            </div>
+            <h3 class="hh-leader-name">ইয়াসিন আরাফাত</h3>
+            <div class="hh-leader-role-bn">নির্বাহী পরিচালক</div>
+            <div class="hh-leader-role-en">Executive Director</div>
+
+            <div class="hh-resp-divider"></div>
+            <h4 class="hh-resp-task-title">দায়িত্ব ও কার্যক্রম</h4>
+            <ul class="hh-resp-tasks">
+                <li><i class="fa-solid fa-circle-check"></i>পরিকল্পনা বাস্তবায়নে সহযোগিতা</li>
+                <li><i class="fa-solid fa-circle-check"></i>বিভিন্ন দায়িত্বশীলদের কাজের অগ্রগতি পর্যবেক্ষণ</li>
+                <li><i class="fa-solid fa-circle-check"></i>সভা ও কার্যক্রম সমন্বয়</li>
+                <li><i class="fa-solid fa-circle-check"></i>প্রধান সমন্বয়কের সহযোগিতা</li>
+            </ul>
+        </article>
+
+    </div>
+
+    <!-- অন্যান্য দায়িত্বশীল -->
+    <h3 class="hh-resp-subheading">
+        <i class="fa-solid fa-people-group"></i>
+        অন্যান্য দায়িত্বশীল
+    </h3>
+
+    <div class="hh-resp-role-grid">
+
+        <!-- কোষাধ্যক্ষ -->
+        <article class="hh-resp-role-card">
+            <div class="hh-resp-role-icon members">
+                <i class="fa-regular fa-user"></i>
+                <i class="fa-regular fa-user"></i>
+            </div>
+            <div class="hh-resp-role-content">
+                <h4 class="hh-resp-role-title">কোষাধ্যক্ষ</h4>
+                <div class="hh-resp-role-en">Treasurer</div>
+                <div class="hh-resp-person">আব্দুল আহাদ</div>
+                <div class="hh-resp-person">আব্দুল্লাহ্ মাহি</div>
+                <span class="hh-resp-count">২ জন দায়িত্বশীল</span>
+                <p class="hh-resp-role-task">সংগঠনের অর্থের হিসাব সংরক্ষণ ও আর্থিক লেনদেনের হিসাব রাখা।</p>
+            </div>
+        </article>
+
+        <!-- ডিজিটাল মিডিয়া -->
+        <article class="hh-resp-role-card">
+            <div class="hh-resp-role-icon">
+                <i class="fa-solid fa-laptop"></i>
+            </div>
+            <div class="hh-resp-role-content">
+                <h4 class="hh-resp-role-title">ডিজিটাল মিডিয়া ও সমন্বয়ক</h4>
+                <div class="hh-resp-role-en">Digital Media & Coordinator</div>
+                <div class="hh-resp-person">মশিউর রহমান জাহিন</div>
+                <p class="hh-resp-role-task">সংগঠনের পেইজ ও অনলাইন কার্যক্রম পরিচালনা।</p>
+            </div>
+        </article>
+
+        <!-- সদস্য সংগ্রহ ও যোগাযোগ -->
+        <article class="hh-resp-role-card">
+            <div class="hh-resp-role-icon members">
+                <i class="fa-regular fa-user"></i>
+                <i class="fa-regular fa-user"></i>
+                <i class="fa-regular fa-user"></i>
+            </div>
+            <div class="hh-resp-role-content">
+                <h4 class="hh-resp-role-title">সদস্য সংগ্রহ ও যোগাযোগ সমন্বয়ক</h4>
+                <div class="hh-resp-role-en">Membership & Outreach Coordinator</div>
+                <div class="hh-resp-person">আব্দুল্লাহ্ মাহি</div>
+                <div class="hh-resp-person">তোফায়েল আহমেদ সাহিল</div>
+                <div class="hh-resp-person">আবু সুফিয়ান</div>
+                <span class="hh-resp-count">৩ জন দায়িত্বশীল</span>
+                <p class="hh-resp-role-task">নতুন সদস্য যুক্ত করা ও সদস্যদের সঙ্গে যোগাযোগ বজায় রাখা।</p>
+            </div>
+        </article>
+
+        <!-- ফান্ড সংগ্রহ -->
+        <article class="hh-resp-role-card">
+            <div class="hh-resp-role-icon">
+                <i class="fa-solid fa-hand-holding-dollar"></i>
+            </div>
+            <div class="hh-resp-role-content">
+                <h4 class="hh-resp-role-title">তহবিল সংগ্রহ সমন্বয়ক</h4>
+                <div class="hh-resp-role-en">Fundraising Coordinator</div>
+                <div class="hh-resp-person">মশিউর রহমান জাহিন</div>
+                <p class="hh-resp-role-task">ফান্ড সহযোগীদের সঙ্গে যোগাযোগ ও তহবিল সংগ্রহে সমন্বয় করা।</p>
+            </div>
+        </article>
+
+        <!-- গবেষণা ও তথ্য -->
+        <article class="hh-resp-role-card">
+            <div class="hh-resp-role-icon">
+                <i class="fa-solid fa-magnifying-glass-chart"></i>
+            </div>
+            <div class="hh-resp-role-content">
+                <h4 class="hh-resp-role-title">গবেষণা ও তথ্য সমন্বয়ক</h4>
+                <div class="hh-resp-role-en">Research & Information Coordinator</div>
+                <div class="hh-resp-person">জারিফ জুনাইদ</div>
+                <p class="hh-resp-role-task">প্রয়োজনীয় তথ্য সংগ্রহ ও যাচাই-বাছাই করা।</p>
+            </div>
+        </article>
+
+    </div>
+
+    <div class="hh-resp-note">
+        <i class="fa-solid fa-circle-info"></i>
+        এছাড়া আমাদের সাংগঠনিক প্রয়োজনে নতুন দায়িত্বশীল ব্যক্তি ও পদ নির্বাচন করা হবে।
+    </div>
+
+</div>
+</section>
+
+<!-- ===== RESPONSIBLE MEMBERS SECTION END ===== -->
+
     <!-- ৩. আমাদের ত্রাণ তহবিল ও কার্যক্রমসমূহ -->
     <section id="activities" class="py-12 bg-white border-y border-slate-200">
         <div class="max-w-6xl mx-auto px-4 sm:px-6">
