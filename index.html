@@ -102,7 +102,67 @@
             background: #059669;
             border-radius: 4px;
         }
-    </style>
+    </style> 
+    
+<style id="hh-audit-digit-card-styles">
+    #audit-elapsed {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        vertical-align: middle;
+        white-space: nowrap;
+    }
+
+    .audit-digit-card {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 38px;
+        height: 44px;
+        flex: 0 0 38px;
+        border: 1px solid #99F6E4;
+        border-radius: 8px;
+        background: #F0FDFA;
+        color: #0F766E;
+        font-size: 1.35rem;
+        font-weight: 800;
+        line-height: 1;
+        box-shadow: 0 2px 7px rgba(15, 118, 110, 0.09);
+        animation: auditDigitFlip 0.35s ease both;
+        transform-origin: center center;
+    }
+
+    @keyframes auditDigitFlip {
+        0% {
+            opacity: 0.45;
+            transform: translateY(-5px) rotateX(-25deg);
+        }
+        100% {
+            opacity: 1;
+            transform: translateY(0) rotateX(0);
+        }
+    }
+
+    @media (max-width: 480px) {
+        #audit-elapsed {
+            gap: 5px;
+        }
+
+        .audit-digit-card {
+            width: 34px;
+            height: 41px;
+            flex-basis: 34px;
+            font-size: 1.22rem;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .audit-digit-card {
+            animation: none;
+        }
+    }
+</style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased selection:bg-brand-600 selection:text-white">
 
