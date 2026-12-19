@@ -316,7 +316,7 @@
                             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-90"></span>
                             <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-400 shadow-[0_0_12px_3px_#34d399]"></span>
                         </span>
-                        <span class="text-xs sm:text-sm font-extrabold text-emerald-300 tracking-wider">লাইভ অডিট</span>
+                        <span class="text-xs sm:text-sm font-extrabold text-emerald-300 tracking-wider">সর্বশেষ অডিট</span>
                     </div>
                 </div>
 
@@ -360,17 +360,230 @@
                     </div>
 
                 </div>
-                            <!-- অডিটের তারিখ এবং লাইভ টাইমার (এখানে যুক্ত করা হলো) -->
-            <div class="bg-slate-50 border-t border-brand-100 px-4 py-3.5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
-                <div class="text-xs sm:text-sm font-medium text-slate-600 flex items-center gap-2">
-                    <i class="fa-regular fa-calendar-check text-brand-600 text-base"></i>
-                    <span>সর্বশেষ অডিট আপডেট: <strong id="audit-last-updated" class="text-slate-800 font-bold">লোড হচ্ছে...</strong></span>
-                </div>
-                <div class="flex items-center gap-2">
-                    <span class="text-xs sm:text-sm font-medium text-slate-500">অতিবাহিত সময়:</span>
-                    <div id="audit-elapsed"></div>
-                </div>
-            </div>
+                 <!-- 
+  এই কোডটি আপনার বর্তমান অডিট কার্ডের নিচের অংশে বসাতে হবে।
+  এখানে প্রিমিয়াম স্টাইল (CSS), কাঠামো (HTML) এবং লাইভ টাইমার (JavaScript) সব একসাথে পরিষ্কারভাবে দেওয়া আছে।
+-->
+
+<style>
+    /* মূল টাইমার কন্টেইনার */
+    .flip-timer-wrap {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        flex-wrap: wrap;
+    }
+
+    /* প্রিমিয়াম ফ্লিপ কার্ডের ডিজাইন */
+    .flip-card {
+        position: relative;
+        width: 46px;
+        height: 50px;
+        background: linear-gradient(180deg, #FFFFFF 0%, #F0FDFA 100%);
+        border: 1px solid #99F6E4;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.35rem;
+        font-weight: 800;
+        color: #0F766E;
+        box-shadow: 
+            0 4px 10px rgba(15, 118, 110, 0.08),
+            inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        overflow: hidden;
+        font-variant-numeric: tabular-nums;
+    }
+
+    /* কার্ডের মাঝখানের হালকা ফ্লিপ দাগ (প্রিমিয়াম লুকের জন্য) */
+    .flip-card::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 50%;
+        height: 1px;
+        background: rgba(15, 118, 110, 0.08);
+        pointer-events: none;
+    }
+
+    /* প্রতিটি আলাদা অঙ্কের (Digit) স্টাইল */
+    .flip-digit {
+        display: inline-block;
+        line-height: 1;
+        z-index: 1;
+    }
+
+    /* শুধু পরিবর্তিত অঙ্কটিতে স্মুথ রোল অ্যানিমেশন */
+    .digit-roll {
+        animation: smoothDigitChange 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes smoothDigitChange {
+        0% {
+            transform: translateY(45%);
+            opacity: 0;
+        }
+        100% {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+
+    /* মাঝখানের কোলন (:) এবং হালকা ব্লিংক ইফেক্ট */
+    .flip-sep {
+        font-size: 1.25rem;
+        font-weight: 800;
+        color: #14B8A6;
+        display: flex;
+        align-items: center;
+        height: 50px;
+        animation: softBlink 1s infinite ease-in-out;
+    }
+
+    @keyframes softBlink {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.35; }
+    }
+
+    /* লাইভ ইন্ডিকেটর ডট */
+    .live-dot {
+        width: 8px;
+        height: 8px;
+        background-color: #10B981;
+        border-radius: 50%;
+        display: inline-block;
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6);
+        animation: pulseLive 1.8s infinite;
+    }
+
+    @keyframes pulseLive {
+        0% {
+            box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6);
+        }
+        70% {
+            box-shadow: 0 0 0 6px rgba(16, 185, 129, 0);
+        }
+        100% {
+            box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+        }
+    }
+
+    /* মোবাইলের জন্য রেসপন্সিভ সাইজ */
+    @media (max-width: 480px) {
+        .flip-card {
+            width: 38px;
+            height: 44px;
+            font-size: 1.15rem;
+            border-radius: 8px;
+        }
+        .flip-sep {
+            height: 44px;
+            font-size: 1.1rem;
+        }
+        .flip-timer-wrap {
+            gap: 4px;
+        }
+    }
+</style>
+
+<!-- ফান্ড কার্ডের নিচের টাইমার অংশ -->
+<div class="bg-slate-50 border-t border-brand-100 px-4 py-4 sm:px-8 flex flex-col items-center justify-center gap-3">
+    <div class="text-xs sm:text-sm font-medium text-slate-600 flex items-center gap-2">
+        <i class="fa-regular fa-calendar-check text-brand-600 text-base"></i>
+        <span>সর্বশেষ অডিট আপডেট: <strong id="audit-last-updated" class="text-slate-800 font-bold">১০ ডিসেম্বর, ২০২৬ এ ৬:৩০ PM</strong></span>
+    </div>
+    
+    <div class="flex flex-col sm:flex-row items-center gap-2.5">
+        <div class="flex items-center gap-2 text-xs sm:text-sm font-medium text-slate-500">
+            <span class="live-dot"></span>
+            <span>অতিবাহিত সময়:</span>
+        </div>
+        <div class="flip-timer-wrap" id="live-audit-timer">
+            <div class="flip-card" id="timer-days"></div>
+            <span class="flip-sep">:</span>
+            <div class="flip-card" id="timer-hours"></div>
+            <span class="flip-sep">:</span>
+            <div class="flip-card" id="timer-minutes"></div>
+            <span class="flip-sep">:</span>
+            <div class="flip-card" id="timer-seconds"></div>
+        </div>
+    </div>
+</div>
+
+<!-- লাইভ টাইমার চালানোর জাভাস্ক্রিপ্ট -->
+<script>
+    (function () {
+        // ইংরেজি সংখ্যাকে বাংলায় রূপান্তর করার ফাংশন
+        function toBanglaDigits(num) {
+            const en = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
+            const bn = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+            return String(num).padStart(2, '0').replace(/\d/g, d => bn[en.indexOf(d)]);
+        }
+
+        // অডিট আপডেটের তারিখ (১০ ডিসেম্বর, ২০২৬, সন্ধ্যা ৬:৩০ PM বাংলাদেশ সময়)
+        const lastAuditDate = new Date("2026-12-10T18:30:00+06:00").getTime();
+
+        let prevValues = { d: "", h: "", m: "", s: "" };
+
+        // কার্ড স্থির রেখে শুধু পরিবর্তিত অঙ্কটিতে (digit) স্মুথ অ্যানিমেশন দেওয়ার ফাংশন
+        function updateCard(elementId, newValue, key) {
+            const el = document.getElementById(elementId);
+            if (!el) return;
+            const formatted = toBanglaDigits(newValue);
+            const prev = prevValues[key] || "";
+
+            // প্রথমবার লোড হলে বা সংখ্যার দৈর্ঘ্য পরিবর্তন হলে
+            if (prev.length !== formatted.length) {
+                el.innerHTML = "";
+                for (let i = 0; i < formatted.length; i++) {
+                    const span = document.createElement("span");
+                    span.className = "flip-digit";
+                    span.textContent = formatted[i];
+                    el.appendChild(span);
+                }
+                prevValues[key] = formatted;
+                return;
+            }
+
+            // প্রতিটি অঙ্ক আলাদাভাবে চেক করে শুধু যেটি বদলেছে সেটিতে অ্যানিমেশন দেওয়া
+            const spans = el.querySelectorAll(".flip-digit");
+            for (let i = 0; i < formatted.length; i++) {
+                if (prev[i] !== formatted[i] && spans[i]) {
+                    spans[i].classList.remove("digit-roll");
+                    void spans[i].offsetWidth; // অ্যানিমেশন রিসেট করার ট্রিক
+                    spans[i].textContent = formatted[i];
+                    spans[i].classList.add("digit-roll");
+                }
+            }
+            prevValues[key] = formatted;
+        }
+
+        function tickAuditTimer() {
+            try {
+                const now = new Date().getTime();
+                const diff = Math.max(0, now - lastAuditDate);
+
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+                updateCard("timer-days", days, "d");
+                updateCard("timer-hours", hours, "h");
+                updateCard("timer-minutes", minutes, "m");
+                updateCard("timer-seconds", seconds, "s");
+            } catch (error) {
+                console.error("Timer error:", error);
+            }
+        }
+
+        // পেজ লোড হওয়ার সাথে সাথে শুরু হবে এবং প্রতি ১ সেকেন্ডে আপডেট হবে
+        tickAuditTimer();
+        setInterval(tickAuditTimer, 1000);
+    })();
+</script>
             </div>
 
             <!-- নিচে আলাদাভাবে আমাদের সদস্য সংখ্যা ও চারপাশে লাইটিং করা সদস্য যুক্ত হওয়ার বাটন -->
