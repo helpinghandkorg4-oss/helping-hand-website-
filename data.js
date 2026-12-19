@@ -20,7 +20,9 @@ const siteAuditData = {
     membersAudit: {
         countText: "১৫+",              // সদস্য সংখ্যা (যেমন: "৪৫+" বা "৫০ জন")
         subLabel: "জন নিবেদিত সদস্য"
-    }
+    },
+    // সর্বশেষ অডিটের তারিখ ও সময়
+auditLastUpdated: "2026-12-19T18:30:00+06:00"
 };
 
 // ============================================================================
@@ -56,6 +58,80 @@ const siteAuditData = {
                     }
                 }
             });
+            
+const updated = new Date(siteAuditData.auditLastUpdated);
+
+const dateEl = document.getElementById("audit-last-updated");
+
+if (dateEl) {
+    dateEl.textContent = Number.isNaN(updated.getTime())
+        ? "তারিখ সেট করা হয়নি"
+        : new Intl.DateTimeFormat("bn-BD", {
+            day: "numeric",
+            month: "long",
+            year: "numeric",
+            hour: "numeric",
+            minute: "2-digit",
+            hour12: true
+        }).format(updated);
+}
+
+if (window.hhAuditTimer) {
+    clearInterval(window.hhAuditTimer);
+}
+
+const elapsedEl = document.getElementById("audit-elapsed");
+
+if (elapsedEl) {
+    if (Number.isNaN(updated.getTime())) {
+        elapsedEl.textContent = "—";
+    } else {
+        let previousNumber = "";
+
+        const renderDigitCards = (number) => {
+            if (number === previousNumber) return;
+
+            previousNumber = number;
+            elapsedEl.replaceChildren();
+
+            Array.from(number).forEach((digit) => {
+                const card = document.createElement("span");
+                card.className = "audit-digit-card";
+                card.textContent = digit;
+                elapsedEl.appendChild(card);
+            });
+        };
+
+        const updateElapsed = () => {
+            const difference = Math.max(
+                0,
+                Date.now() - updated.getTime()
+            );
+
+            const elapsedDays = Math.floor(
+                difference / 86400000
+            );
+
+            const formattedNumber = new Intl.NumberFormat(
+                "bn-BD",
+                {
+                    minimumIntegerDigits: 4,
+                    useGrouping: false
+                }
+            ).format(elapsedDays);
+
+            renderDigitCards(formattedNumber);
+        };
+
+        updateElapsed();
+
+        window.hhAuditTimer = window.setInterval(
+            updateElapsed,
+            60000
+        );
+    }
+}
+
         } catch (error) {
             console.error("data.js থেকে অডিট তথ্য লোড করতে সমস্যা হয়েছে:", error);
         }
